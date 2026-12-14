@@ -1,0 +1,103 @@
+# BIPU-DRAK
+BIPU DRAK – A modern Carrom Tournament Management Website. Manage teams, players, match schedules, scores, results, and tournament updates with a beautiful mobile-friendly design.
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BIPU DRAK | Carrom Tournament</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--line:#2b3b53;--gold:#f4c45e;--gold2:#ffe3a0;--text:#f5f7fb;--muted:#a8b5c8;--green:#5bd6a0;--red:#ff7d7d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,#263b5d 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:#0b1220eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#a76a19);color:#172033;display:grid;place-items:center;font-weight:1000;font-size:19px;box-shadow:0 5px 20px #f4c45e33}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:700}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--gold)}.menu{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
+.hero{padding:64px 0 42px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:14px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--gold);color:#172033}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.hero-card{background:linear-gradient(145deg,#263b59,#111d30);border:1px solid #52627a;border-radius:22px;padding:25px;box-shadow:0 22px 60px #0005;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:190px;height:190px;border:18px solid #f4c45e22;border-radius:50%;right:-60px;top:-60px}.board{width:180px;height:180px;margin:6px auto 18px;border:12px solid #b97837;border-radius:14px;background:repeating-linear-gradient(45deg,#d6a66b,#d6a66b 8px,#c58c4e 8px,#c58c4e 16px);box-shadow:inset 0 0 0 5px #74451f,0 10px 25px #0006;position:relative}.board:before{content:"";position:absolute;inset:26px;border:2px solid #7b431d;border-radius:50%}.board:after{content:"";position:absolute;width:15px;height:15px;background:#242424;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:24px 0 #f8f1df,-24px 0 #f8f1df,0 24px #bd2d37,0 -24px #242424}
+.hero-card h3{text-align:center;margin:0;color:var(--gold2)}.hero-card p{text-align:center;margin:5px 0 0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 38px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;text-align:center}.stat strong{display:block;color:var(--gold);font-size:25px}.stat span{color:var(--muted);font-size:12px}
+section{padding:28px 0 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:27px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.team{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.team-top{display:flex;align-items:center;justify-content:space-between}.team-icon{width:36px;height:36px;border-radius:10px;background:#f4c45e1c;color:var(--gold);display:grid;place-items:center;font-weight:900}.team h3{font-size:15px;margin:12px 0 2px}.team p{font-size:12px;color:var(--muted);margin:0}.team input{width:100%;margin-top:9px;background:#0c1625;border:1px solid var(--line);border-radius:8px;color:white;padding:8px;font:inherit;font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#ffffff05}td{color:#e4eaf3}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}
+.match-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.match{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.match-head{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:13px}.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.side{font-weight:750}.side:last-child{text-align:right}.vs{color:var(--gold);font-size:11px;font-weight:900}.scoreline{display:flex;align-items:center;gap:7px;margin-top:14px}.scoreline input{width:58px;background:#0b1422;border:1px solid var(--line);border-radius:8px;color:white;padding:8px;text-align:center;font-weight:800}.scoreline button{margin-left:auto;background:#263a55;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:8px;cursor:pointer}.note{font-size:12px;color:var(--muted);margin-top:9px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.prize{padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#1b2a40,#111b2b)}.prize .medal{font-size:28px}.prize h3{margin:8px 0 2px}.prize p{color:var(--muted);margin:0;font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rule{display:flex;gap:10px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px}.check{color:var(--green);font-weight:900}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:12px;text-align:center}footer b{color:var(--gold)}
+.admin{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.admin button{background:#263a55;color:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700}.hidden{display:none}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:42px}.hero-card{max-width:430px;width:100%;margin:auto}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:#101a2a;padding:18px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.match-list{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:21px}.rules{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:39px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#home"><span class="logo">BD</span><span>BIPU DRAK<small>CARROM TOURNAMENT</small></span></a>
+ <nav class="navlinks" id="navlinks"><a href="#teams">দল</a><a href="#fixtures">ম্যাচ</a><a href="#standings">পয়েন্ট টেবিল</a><a href="#prizes">পুরস্কার</a><a href="#rules">নিয়ম</a></nav>
+ <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</div></header>
+<main id="home" class="wrap">
+ <div class="hero"><div class="hero-grid">
+  <div><div class="eyebrow">🏆 TOURNAMENT • COMPETE • WIN</div><h1>খেলার মাঠে<br><span>জয়ের লড়াই</span></h1>
+   <p>BIPU DRAK ক্যারাম টুর্নামেন্টে সবাইকে স্বাগতম। দল, ম্যাচ, স্কোর ও ফলাফল এক জায়গায় দেখুন।</p>
+   <div class="actions"><a class="btn" href="#fixtures">ম্যাচ দেখুন ↓</a><a class="btn secondary" href="#teams">দল দেখুন</a></div>
+  </div>
+  <div class="hero-card"><div class="board"></div><h3>BIPU DRAK</h3><p>দক্ষতা • ধৈর্য • fair play</p></div>
+ </div></div>
+ <div class="stats"><div class="stat"><strong>০৮</strong><span>অংশগ্রহণকারী দল</span></div><div class="stat"><strong>০২</strong><span>প্রতি দলে খেলোয়াড়</span></div><div class="stat"><strong>০১</strong><span>চ্যাম্পিয়ন ট্রফি</span></div></div>
+
+ <section id="teams"><div class="section-head"><div><div class="tag">PARTICIPANTS</div><h2>অংশগ্রহণকারী দল</h2><p>দলের নাম ও খেলোয়াড়ের নাম সম্পাদনা করতে “এডিট” চালু করুন।</p></div></div>
+  <div class="grid" id="teamGrid"></div>
+ </section>
+ <section id="fixtures"><div class="section-head"><div><div class="tag">MATCH CENTER</div><h2>ম্যাচ ও স্কোর</h2><p>স্কোর লিখে সংরক্ষণ করলে পয়েন্ট টেবিল আপডেট হবে।</p></div></div>
+  <div class="match-list" id="matchList"></div>
+  <div class="admin"><button onclick="toggleEdit()">✎ এডিট চালু / বন্ধ</button><button onclick="addMatch()">＋ ম্যাচ যোগ করুন</button><button onclick="resetScores()">↺ স্কোর রিসেট</button></div>
+  <p class="note">নোট: প্রাথমিকভাবে ম্যাচের দলগুলো নমুনা হিসেবে দেওয়া। আয়োজক প্রয়োজনমতো দল ও ম্যাচ সম্পাদনা করতে পারবেন।</p>
+ </section>
+ <section id="standings"><div class="section-head"><div><div class="tag">LEADERBOARD</div><h2>পয়েন্ট টেবিল</h2><p>সংরক্ষিত ম্যাচের ফল অনুযায়ী হিসাব। জয় = ৩ পয়েন্ট।</p></div></div>
+  <div class="panel table-wrap"><table><thead><tr><th>অবস্থান</th><th>দল</th><th>ম্যাচ</th><th>জয়</th><th>পয়েন্ট</th></tr></thead><tbody id="standingsBody"></tbody></table></div>
+ </section>
+ <section id="prizes"><div class="section-head"><div><div class="tag">REWARDS</div><h2>পুরস্কার</h2></div></div>
+  <div class="prizes"><div class="prize"><div class="medal">🥇</div><h3>প্রথম পুরস্কার</h3><p>একটি খাসী</p></div><div class="prize"><div class="medal">🥈</div><h3>দ্বিতীয় পুরস্কার</h3><p>একটি রাজহাঁস</p></div></div>
+ </section>
+ <section><div class="section-head"><div><div class="tag">EVENT DETAILS</div><h2>আয়োজনের তথ্য</h2></div></div>
+  <div class="panel" style="padding:18px"><p>📍 <b>স্থান:</b> নতুনহাট গোস্তহাটি</p><p>👤 <b>আয়োজক:</b> রেজাউল ইসলাম ফুনি</p><p>👥 <b>অংশগ্রহণ:</b> ৮টি দল, প্রতি দলে ২ জন খেলোয়াড়</p><p>💰 <b>এন্ট্রি ফি:</b> ২০০০ টাকা (মাঠ ফ্রি)</p><p class="note">তারিখ, সময় ও যোগাযোগের তথ্য আয়োজক পরে যোগ করতে পারবেন।</p></div>
+ </section>
+ <section id="rules"><div class="section-head"><div><div class="tag">FAIR PLAY</div><h2>খেলার নিয়মাবলি</h2></div></div>
+  <div class="rules">
+   <div class="rule"><span class="check">✓</span><span>মোট ৮টি দল; প্রতি দলে ২ জন খেলোয়াড়।</span></div>
+   <div class="rule"><span class="check">✓</span><span>একজন খেলোয়াড় অন্য দলের হয়ে খেলতে পারবেন না।</span></div>
+   <div class="rule"><span class="check">✓</span><span>ব্যাচ গুটি = ৩ দাগ।</span></div>
+   <div class="rule"><span class="check">✓</span><span>ফুল বল সকল গুটির জন্য প্রযোজ্য।</span></div>
+   <div class="rule"><span class="check">✓</span><span>সামনে = ২ দাগ।</span></div>
+   <div class="rule"><span class="check">✓</span><span>বল/লাইন দৃশ্যমান হলে পেনাল্টি হবে।</span></div>
+   <div class="rule"><span class="check">✓</span><span>প্রতিপক্ষের খেলার সময় বিপক্ষ দল নীরব থাকবে।</span></div>
+   <div class="rule"><span class="check">✓</span><span>সীমানার বাইরে গুটি গেলে পেনাল্টি; প্রতিপক্ষ পেনাল্টি গুটি যেকোনো স্থানে বসাবে।</span></div>
+   <div class="rule"><span class="check">✓</span><span>বোর্ড/কাঠের বিটে হাত রাখা যাবে না।</span></div>
+   <div class="rule"><span class="check">✓</span><span>৪ জন রেফারির সিদ্ধান্ত এবং কমিটির সিদ্ধান্ত চূড়ান্ত।</span></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><b>BIPU DRAK</b> · Carrom Tournament Management<br>সুস্থ প্রতিযোগিতা, সুন্দর আয়োজন।</div></footer>
+<script>
+const defaultTeams=Array.from({length:8},(_,i)=>({name:`দল ${String(i+1).padStart(2,'0')}`,p1:'খেলোয়াড় ১',p2:'খেলোয়াড় ২'}));
+let teams=JSON.parse(localStorage.getItem('bipuTeams')||'null')||defaultTeams;
+let matches=JSON.parse(localStorage.getItem('bipuMatches')||'null')||[
+ {a:0,b:1,sa:'',sb:'',done:false},{a:2,b:3,sa:'',sb:'',done:false},
+ {a:4,b:5,sa:'',sb:'',done:false},{a:6,b:7,sa:'',sb:'',done:false},
+ {a:0,b:2,sa:'',sb:'',done:false},{a:1,b:3,sa:'',sb:'',done:false},
+ {a:4,b:6,sa:'',sb:'',done:false},{a:5,b:7,sa:'',sb:'',done:false}
+];
+let editing=false;
+const save=()=>{localStorage.setItem('bipuTeams',JSON.stringify(teams));localStorage.setItem('bipuMatches',JSON.stringify(matches));};
+function renderTeams(){document.getElementById('teamGrid').innerHTML=teams.map((t,i)=>`<article class="team"><div class="team-top"><span class="team-icon">${String(i+1).padStart(2,'0')}</span><span class="muted">TEAM</span></div><h3>${esc(t.name)}</h3><p>${esc(t.p1)} · ${esc(t.p2)}</p>${editing?`<input aria-label="দলের নাম" value="${attr(t.name)}" onchange="teams[${i}].name=this.value;save();renderAll()"><input aria-label="প্রথম খেলোয়াড়" value="${attr(t.p1)}" onchange="teams[${i}].p1=this.value;save();renderAll()"><input aria-label="দ্বিতীয় খেলোয়াড়" value="${attr(t.p2)}" onchange="teams[${i}].p2=this.value;save();renderAll()">`:''}</article>`).join('')}
+function renderMatches(){document.getElementById('matchList').innerHTML=matches.map((m,i)=>`<article class="match"><div class="match-head"><span>MATCH ${i+1}</span><span>${m.done?'ফলাফল সংরক্ষিত':'অপেক্ষমাণ'}</span></div><div class="versus"><div class="side">${esc(teams[m.a]?.name||'দল নির্বাচন')}</div><div class="vs">VS</div><div class="side">${esc(teams[m.b]?.name||'দল নির্বাচন')}</div></div><div class="scoreline"><input type="number" min="0" placeholder="০" value="${m.sa}" ${editing?'':'disabled'} id="sa${i}"><b>:</b><input type="number" min="0" placeholder="০" value="${m.sb}" ${editing?'':'disabled'} id="sb${i}"><button onclick="saveMatch(${i})" ${editing?'':'disabled'}>সংরক্ষণ</button></div></article>`).join('')}
+function renderStandings(){let rows=teams.map((t,i)=>({i,name:t.name,played:0,wins:0,points:0}));matches.forEach(m=>{if(m.done&&m.sa!==''&&m.sb!==''&&Number(m.sa)!==Number(m.sb)){let a=rows[m.a],b=rows[m.b];a.played++;b.played++;if(+m.sa>+m.sb){a.wins++;a.points+=3}else{b.wins++;b.points+=3}}});rows.sort((a,b)=>b.points-a.points||b.wins-a.wins);document.getElementById('standingsBody').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.played}</td><td>${r.wins}</td><td><b>${r.points}</b></td></tr>`).join('')}
+function renderAll(){renderTeams();renderMatches();renderStandings()}
+function saveMatch(i){let a=document.getElementById('sa'+i).value,b=document.getElementById('sb'+i).value;if(a===''||b===''||Number(a)===Number(b)){alert('দুই দলের স্কোর দিন। ড্র হলে আপাতত ফলাফল সংরক্ষণ হবে না।');return}matches[i].sa=a;matches[i].sb=b;matches[i].done=true;save();renderAll()}
+function toggleEdit(){editing=!editing;renderAll()}
+function addMatch(){if(!editing){alert('আগে “এডিট চালু / বন্ধ” চাপুন।');return}let a=prompt('প্রথম দলের নম্বর দিন (১-৮)');if(a===null)return;let b=prompt('দ্বিতীয় দলের নম্বর দিন (১-৮)');if(b===null)return;a=Number(a)-1;b=Number(b)-1;if(a<0||a>7||b<0||b>7||a===b){alert('সঠিক দুইটি আলাদা দলের নম্বর দিন।');return}matches.push({a,b,sa:'',sb:'',done:false});save();renderAll()}
+function resetScores(){if(confirm('সব ম্যাচের স্কোর মুছে ফেলবেন?')){matches.forEach(m=>{m.sa='';m.sb='';m.done=false});save();renderAll()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function attr(s){return esc(s)}
+renderAll();
+</script>
+</body></html>
